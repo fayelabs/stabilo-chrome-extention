@@ -1,0 +1,98 @@
+/* Shared by popup and dashboard. Follows the system light/dark theme. */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --panel: #f4f4f5;
+  --border: #e4e4e7;
+  --text: #18181b;
+  --muted: #71717a;
+  --accent: #facc15;
+  --accent-text: #1c1917;
+  --danger: #dc2626;
+  font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #18181b;
+    --panel: #232327;
+    --border: #2f2f35;
+    --text: #f4f4f5;
+    --muted: #a1a1aa;
+    --danger: #f87171;
+  }
+}
+
+* { box-sizing: border-box; }
+
+/* Chrome gives extension pages body { font-size: 75% }; set the size explicitly. */
+body {
+  font-size: 13px;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 6px 12px;
+}
+
+button:hover { filter: brightness(0.96); }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 600; }
+button.ghost { background: transparent; border-color: transparent; color: var(--muted); }
+button.ghost:hover { color: var(--text); background: var(--panel); }
+button.danger:hover { color: var(--danger); }
+
+input[type="search"],
+input[type="text"] {
+  font: inherit;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 10px;
+  outline: none;
+}
+
+input[type="search"]:focus,
+input[type="text"]:focus { border-color: #60a5fa; }
+
+.switch { position: relative; display: inline-block; width: 36px; height: 20px; flex: none; }
+.switch.small { width: 32px; height: 18px; }
+.switch input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; z-index: 1; }
+.switch span {
+  position: absolute; inset: 0; border-radius: 99px; background: var(--border); transition: background 0.15s;
+}
+.switch span::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; transition: transform 0.15s; box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+}
+.switch.small span::after { width: 14px; height: 14px; }
+.switch input:checked + span { background: #22c55e; }
+.switch input:checked + span::after { transform: translateX(16px); }
+.switch.small input:checked + span::after { transform: translateX(14px); }
+
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; display: inline-block; }
+
+.swatches { display: flex; gap: 6px; }
+.swatch {
+  width: 20px; height: 20px; padding: 0; border-radius: 50%; border: none; background: var(--c);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.2);
+}
+.swatch.on { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--c); }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 99px;
+  background: var(--panel); border: 1px solid var(--border); color: var(--text); font-size: 12px;
+}
+.chip b { font-weight: 600; }
+
+.quote { white-space: pre-wrap; word-break: break-word; }
+.note-text { color: var(--muted); font-size: 12px; margin-top: 4px; white-space: pre-wrap; }
+.note-text::before { content: "✎ "; }

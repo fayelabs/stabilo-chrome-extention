@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Stabilo</title>
+    <link rel="stylesheet" href="ui.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img src="icons/icon32.png" alt="" /> Stabilo</div>
+      <label class="switch" title="Turn highlighting on or off on all pages">
+        <input type="checkbox" id="enabled" />
+        <span></span>
+      </label>
+    </header>
+
+    <section class="page">
+      <div class="page-title" id="pageTitle">…</div>
+      <div class="chips" id="chips"></div>
+    </section>
+
+    <section class="mode">
+      <label class="row">
+        <span>
+          <strong>Auto-highlight</strong>
+          <small>Selected text is highlighted right away</small>
+        </span>
+        <span class="switch small"><input type="checkbox" id="autoMark" /><span></span></span>
+      </label>
+      <div class="row">
+        <span><strong>Default color</strong><small id="defaultLabel"></small></span>
+        <span class="swatches" id="defaultColor"></span>
+      </div>
+    </section>
+
+    <section class="list">
+      <ol id="list"></ol>
+      <p class="empty" id="empty" hidden>
+        No highlights on this page yet.<br />
+        Select text, then pick a color in the toolbar that appears.
+      </p>
+      <p class="hint" id="hidden" hidden></p>
+      <p class="hint" id="unsupported" hidden>This page can't be highlighted (Chrome pages, the Web Store, or PDFs).</p>
+    </section>
+
+    <footer>
+      <button id="clear" class="ghost danger">Clear this page</button>
+      <button id="dashboard" class="primary">All highlights</button>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

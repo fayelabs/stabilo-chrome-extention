@@ -1,0 +1,11 @@
+{
+  "name": "stabilo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Chrome extension: highlight what you have read and learned; highlights come back when you revisit the page.",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "icons": "node scripts/make-icons.mjs",
+    "zip": "mkdir -p dist && rm -f dist/stabilo-$npm_package_version.zip && zip -r dist/stabilo-$npm_package_version.zip manifest.json background.js shared.js content.js content.css ui.css popup.html popup.css popup.js dashboard.html dashboard.css dashboard.js icons"
+  }
+}
