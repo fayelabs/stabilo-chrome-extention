@@ -1,4 +1,4 @@
-const S = globalThis.Stabilo;
+const S = globalThis.InlineHighlight;
 const $ = (id) => document.getElementById(id);
 
 let settings;

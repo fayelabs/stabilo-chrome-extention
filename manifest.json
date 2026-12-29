@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "Stabilo",
+  "name": "Inline Highlight",
   "version": "0.1.0",
   "description": "Highlight what you have read and learned on any page. Highlights come back when you revisit the page.",
   "minimum_chrome_version": "128",
-  "permissions": ["storage", "unlimitedStorage", "contextMenus", "scripting", "activeTab"],
+  "permissions": ["storage", "unlimitedStorage", "contextMenus", "scripting"],
   "host_permissions": ["<all_urls>"],
   "icons": {
     "16": "icons/icon16.png",
@@ -13,7 +13,7 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "Stabilo",
+    "default_title": "Inline Highlight",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",

@@ -148,6 +148,6 @@
     saveSettings,
     sendToTab,
   };
-  root.Stabilo = api;
+  root.InlineHighlight = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(globalThis);

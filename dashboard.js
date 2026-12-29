@@ -1,4 +1,4 @@
-const S = globalThis.Stabilo;
+const S = globalThis.InlineHighlight;
 const $ = (id) => document.getElementById(id);
 
 let settings;
@@ -249,10 +249,10 @@ async function removePage(page) {
 
 $('export').addEventListener('click', async () => {
   const all = await chrome.storage.local.get(null);
-  const data = { app: 'stabilo', version: 1, exportedAt: new Date().toISOString(), settings: all.settings || null, pages: {} };
+  const data = { app: 'inline-highlight', version: 1, exportedAt: new Date().toISOString(), settings: all.settings || null, pages: {} };
   for (const [k, v] of Object.entries(all)) if (k.startsWith(S.PAGE_PREFIX)) data.pages[k] = v;
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-  const a = el('a', { href: URL.createObjectURL(blob), download: `stabilo-${new Date().toISOString().slice(0, 10)}.json` });
+  const a = el('a', { href: URL.createObjectURL(blob), download: `inline-highlight-${new Date().toISOString().slice(0, 10)}.json` });
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
@@ -266,9 +266,9 @@ $('importFile').addEventListener('change', async (e) => {
   let data;
   try {
     data = JSON.parse(await file.text());
-    if (!data || data.app !== 'stabilo' || typeof data.pages !== 'object') throw new Error();
+    if (!data || !['inline-highlight', 'stabilo'].includes(data.app) || typeof data.pages !== 'object') throw new Error();
   } catch {
-    alert("This file isn't a Stabilo export.");
+    alert("This file isn't an Inline Highlight export.");
     return;
   }
   const current = await chrome.storage.local.get(Object.keys(data.pages));

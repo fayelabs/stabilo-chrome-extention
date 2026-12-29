@@ -3,13 +3,13 @@
  * (safe on React/Vue pages). Highlights are re-anchored whenever the page text changes.
  */
 (() => {
-  if (globalThis.__stabiloLoaded) return;
-  globalThis.__stabiloLoaded = true;
+  if (globalThis.__inlineHighlightLoaded) return;
+  globalThis.__inlineHighlightLoaded = true;
 
-  const S = globalThis.Stabilo;
+  const S = globalThis.InlineHighlight;
   if (!globalThis.CSS || !CSS.highlights) return;
 
-  const SKIP_TAGS = new Set(['script', 'style', 'noscript', 'template', 'textarea', 'select', 'stabilo-ui']);
+  const SKIP_TAGS = new Set(['script', 'style', 'noscript', 'template', 'textarea', 'select', 'inline-highlight-ui']);
   const EDITABLE = 'input, textarea, [contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"]';
 
   let settings = { ...S.DEFAULT_SETTINGS };
@@ -128,17 +128,17 @@
         if (it.note) noted.push(loc.range);
       }
     }
-    for (const c of S.COLORS) CSS.highlights.set('stabilo-' + c.id, new Highlight(...groups[c.id]));
+    for (const c of S.COLORS) CSS.highlights.set('inline-highlight-' + c.id, new Highlight(...groups[c.id]));
     const note = new Highlight(...noted);
     note.priority = 1;
-    CSS.highlights.set('stabilo-note', note);
+    CSS.highlights.set('inline-highlight-note', note);
   }
 
   function flash(range) {
     const h = new Highlight(range);
     h.priority = 2;
-    CSS.highlights.set('stabilo-flash', h);
-    setTimeout(() => CSS.highlights.delete('stabilo-flash'), 1400);
+    CSS.highlights.set('inline-highlight-flash', h);
+    setTimeout(() => CSS.highlights.delete('inline-highlight-flash'), 1400);
   }
 
   // ---------- storage ----------
@@ -319,7 +319,7 @@
 
   function ensureUi() {
     if (host && host.isConnected) return;
-    host = document.createElement('stabilo-ui');
+    host = document.createElement('inline-highlight-ui');
     const root = host.attachShadow({ mode: 'closed' });
     root.innerHTML = `<style>${UI_CSS}</style><div class="bar" hidden></div>`;
     document.documentElement.appendChild(host);

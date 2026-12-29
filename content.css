@@ -1,12 +1,12 @@
 /* Translucent so the highlights read on both light and dark pages. */
-::highlight(stabilo-yellow) { background-color: rgb(250 204 21 / 0.42); }
-::highlight(stabilo-green) { background-color: rgb(74 222 128 / 0.38); }
-::highlight(stabilo-blue) { background-color: rgb(96 165 250 / 0.4); }
-::highlight(stabilo-pink) { background-color: rgb(244 114 182 / 0.4); }
-::highlight(stabilo-note) {
+::highlight(inline-highlight-yellow) { background-color: rgb(250 204 21 / 0.42); }
+::highlight(inline-highlight-green) { background-color: rgb(74 222 128 / 0.38); }
+::highlight(inline-highlight-blue) { background-color: rgb(96 165 250 / 0.4); }
+::highlight(inline-highlight-pink) { background-color: rgb(244 114 182 / 0.4); }
+::highlight(inline-highlight-note) {
   text-decoration-line: underline;
   text-decoration-style: dotted;
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
-::highlight(stabilo-flash) { background-color: rgb(249 115 22 / 0.65); }
+::highlight(inline-highlight-flash) { background-color: rgb(249 115 22 / 0.65); }

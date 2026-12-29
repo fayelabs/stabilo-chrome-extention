@@ -1,4 +1,4 @@
-# Stabilo
+# Inline Highlight
 
 A Chrome extension for highlighting what you have read and learned. Highlights are saved per page and come back when you revisit it, even on single-page apps that re-render or switch content without changing the URL (e.g. MDPad).
 
@@ -14,7 +14,7 @@ A Chrome extension for highlighting what you have read and learned. Highlights a
   🟡 Read · 🟢 Understood · 🔵 Review again · 🩷 Important (rename them in the dashboard under *Color names*).
 - The pencil button highlights and opens a **note** (⌘/Ctrl+Enter saves). Highlights with a note get a dotted underline.
 - **Click a highlight** to change its color, edit the note, copy the text, or delete it.
-- Shortcuts: `Alt+Shift+H` highlights the selection with the default color; right-click → **Stabilo** for a specific color.
+- Shortcuts: `Alt+Shift+H` highlights the selection with the default color; right-click → **Inline Highlight** for a specific color.
 - **Auto-highlight** (popup): any text you select is highlighted right away with the default color.
 - **Popup**: highlights on the current page in reading order; click one to jump to it.
 - **All highlights** (dashboard): every page in one place, with search, color filter, sorting, and JSON export/import (import merges by highlight id).
@@ -32,7 +32,7 @@ Not supported: `chrome://` pages, the Chrome Web Store, Chrome's PDF viewer, and
 ```bash
 npm test          # anchoring unit tests (node --test)
 npm run icons     # regenerate icons/*.png (pure Node)
-npm run zip       # dist/stabilo-<version>.zip
+npm run zip       # dist/inline-highlight-<version>.zip
 ```
 
 After editing, click the reload icon on the extension card in `chrome://extensions`, then reload the page.

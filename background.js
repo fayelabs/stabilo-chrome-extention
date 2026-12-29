@@ -1,15 +1,15 @@
 importScripts('shared.js');
 
-const S = globalThis.Stabilo;
+const S = globalThis.InlineHighlight;
 
 async function buildMenus() {
   const settings = await S.loadSettings();
   await chrome.contextMenus.removeAll();
-  chrome.contextMenus.create({ id: 'stabilo', title: 'Stabilo', contexts: ['selection'] });
+  chrome.contextMenus.create({ id: 'inline-highlight', title: 'Inline Highlight', contexts: ['selection'] });
   for (const c of S.COLORS) {
     chrome.contextMenus.create({
       id: 'color:' + c.id,
-      parentId: 'stabilo',
+      parentId: 'inline-highlight',
       title: S.labelOf(settings, c.id),
       contexts: ['selection'],
     });
